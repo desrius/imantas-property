@@ -1,0 +1,23 @@
+name = "imantas-property"
+main = "worker/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+AUTH_URL = "https://auth.imantas.de"
+APP_URL = "https://property.imantas.de"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "property-planner-db"
+database_id = "7b82e01e-f115-414b-b26f-a6f72c1d766f"
+migrations_dir = "migrations"
+
+[[routes]]
+pattern = "property.imantas.de"
+custom_domain = true
