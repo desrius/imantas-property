@@ -50,7 +50,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 h1, h2, h3, p { margin-top: 0; }
 a { color: inherit; }
 .imantas-app-shell { min-height: 100vh; }
-.imantas-app-header { position: relative; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); }
 .shell-account-action { border: 0; background: transparent; color: var(--ink); padding: 8px 10px; font-weight: 750; }
 .property-page { width: min(1280px, 100%); margin: 0 auto; padding: 28px 32px 40px; }
 .eyebrow { margin-bottom: 8px; color: var(--green-dark); font-size: .72rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
