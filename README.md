@@ -39,7 +39,7 @@ Frontend: `http://localhost:5173`. API und Assets: `http://localhost:8787`.
 pnpm test
 pnpm build
 pnpm db:migrate:remote
-pnpm deploy
+pnpm run deploy
 ```
 
 Vor dem ersten Remote-Einsatz muss die D1-Datenbank angelegt und `database_id` in
