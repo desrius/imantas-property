@@ -1,5 +1,5 @@
 import { AppShell } from "@desrius/app-shell";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { authClient, useSession } from "./auth";
 import {
   calculate,
@@ -48,6 +48,10 @@ const fieldSections: { title: string; description: string; fields: { key: Number
   }
 ];
 
+function formatNumberInput(value: number) {
+  return value === 0 ? "" : String(value).replace(".", ",");
+}
+
 function NumberInput({
   field,
   input,
@@ -57,16 +61,39 @@ function NumberInput({
   input: CalculatorInput;
   onChange: (key: NumberField, value: number) => void;
 }) {
+  const numberValue = input[field.key];
+  const [draft, setDraft] = useState(formatNumberInput(numberValue));
+  const focused = useRef(false);
+
+  useEffect(() => {
+    if (!focused.current) setDraft(formatNumberInput(numberValue));
+  }, [numberValue]);
+
   return (
     <label className="field">
       <span className="field-label">{field.label}</span>
       <span className="input-wrap">
         <input
-          type="number"
-          min={field.key === "fixedInterestYears" ? 1 : 0}
-          step={field.step ?? 1}
-          value={input[field.key]}
-          onChange={(event) => onChange(field.key, Number(event.target.value))}
+          type="text"
+          pattern="[0-9]*[.,]?[0-9]*"
+          value={draft}
+          onFocus={() => { focused.current = true; }}
+          onBlur={() => {
+            focused.current = false;
+            const minimum = field.key === "fixedInterestYears" ? 1 : 0;
+            const next = Math.max(minimum, numberValue);
+            onChange(field.key, next);
+            setDraft(formatNumberInput(next));
+          }}
+          onChange={(event) => {
+            const next = event.target.value;
+            if (next !== "" && !/^\d*(?:[.,]\d*)?$/.test(next)) return;
+            setDraft(next);
+            const parsed = Number(next.replace(",", "."));
+            if (next === "" || Number.isFinite(parsed)) {
+              onChange(field.key, next === "" ? 0 : parsed);
+            }
+          }}
           inputMode="decimal"
         />
         {field.suffix && <span className="input-suffix">{field.suffix}</span>}
